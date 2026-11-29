@@ -185,7 +185,6 @@ def yellow_run():  # Run 3
     # drive_time(-425, 3000)
     # chassis.straight(450)
 
-
 def black_run():
     chassis.use_gyro(True)
     hub.imu.reset_heading(0)
@@ -193,7 +192,7 @@ def black_run():
     chassis.straight(-580)
     left_arm_motor.run_time(6000, 1500)
     chassis.arc(-110, -80)
-    chassis.straight(-200)
+    drive_time(-450, 1200)
     left_arm_motor.run_time(-1250, 1500)
     chassis.straight(215)
     chassis.turn(-40, absolute=True)
@@ -202,12 +201,11 @@ def black_run():
     chassis.turn(-160, absolute=True)
     print(hub.imu.heading())
     drive_time(200, 2000)
-    left_arm_motor.run_time(1670, 1500, wait=False)
+    left_arm_motor.run_time(2000, 1700, wait=False)
     right_arm_motor.run_time(-850, 10000)
     left_arm_motor.run_time(-2100, 1000, wait=False)
     chassis.straight(-100)
     chassis.arc(700, -90)
-
 
 def green_run():
     chassis.arc(450, 80)
@@ -227,13 +225,13 @@ def red_run():
             hub.imu.reset_heading(0)
             chassis.settings(straight_acceleration=300)
             chassis.straight(600)
-            drive_time(-1000, 2000)
+            drive_time(-1000, 1950)
             chassis.straight(50)
         elif menu==">":
             chassis.straight(500)
             right_arm_motor.run_time(-550, 1510)
             right_arm_motor.run_time(-500, 100, wait=False)
-            chassis.straight(-100)
+            chassis.straight(-150)
             chassis.straight(30)
             chassis.turn(45, absolute=True)
             chassis.straight(150)
@@ -284,7 +282,10 @@ def alt_yellow_run():
 
 
 def blue_run():
-    leaf_relative_positions = [-10, -42, -60]
+    drive_time(650, 2250)
+    right_arm_motor.run_time(700, 1200)
+    right_arm_motor.run_time(-850, 1500)
+    leaf_relative_positions = [-10, -44.35, -60]
     log = []
     def smart_snatch(direction, check):
         isTrapped=False
@@ -304,13 +305,8 @@ def blue_run():
                 log.append("Trapped | Halted due to load")
                 left_arm_motor.brake()
                 return True
-    # right_arm_motor.run_angle(500, 360)
-    # drive_time(300, 4000)
-    # chassis.straight(-55)
-    # right_arm_motor.run_angle(500, -300)
-    # chassis.straight(70)
-    # right_arm_motor.run_time(-5000, 5000)
-    left_arm_motor.reset_angle(0)
+    chassis.straight(-85)
+    left_arm_motor.reset_angle(-85)
     left_arm_motor.run_target(300, leaf_relative_positions[0])
     trapped = smart_snatch(1, True)
     if trapped:
@@ -334,8 +330,7 @@ def blue_run():
             smart_snatch(-1, False)
     drive_time(-1000, 2000)
     print(log)
-
-
+    chassis.straight(-1200)
 
 def run():
     menu = hub_menu("#", "1", "2", "3", "4", "5", "6")
