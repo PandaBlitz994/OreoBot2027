@@ -225,8 +225,8 @@ def red_run():
             hub.imu.reset_heading(0)
             chassis.settings(straight_acceleration=300)
             chassis.straight(600)
-            drive_time(-1000, 1950)
-            chassis.straight(50)
+            drive_time(-1000, 1800)
+            chassis.straight(40)
         elif menu==">":
             chassis.straight(500)
             right_arm_motor.run_time(-550, 1510)
@@ -282,26 +282,26 @@ def alt_yellow_run():
 
 
 def blue_run():
-    drive_time(650, 2250)
+    drive_time(525, 2500)
     right_arm_motor.run_time(700, 1200)
     right_arm_motor.run_time(-850, 1500)
-    leaf_relative_positions = [-10, -44.35, -60]
+    leaf_relative_positions = [-6, -25, -43]
     log = []
     def smart_snatch(direction, check):
-        isTrapped=False
-        left_arm_motor.run(150*direction)
+        is_trapped=False
+        left_arm_motor.run(75*direction)
         time = StopWatch()
         time.reset(); time.resume()
-        while not isTrapped:
+        while not is_trapped:
             current_load=left_arm_motor.load()
             print(current_load)
-            if time.time() > 600:
-                isTrapped=True
+            if time.time() > 1300:
+                is_trapped=True
                 log.append("Empty | Halted due to time")
                 left_arm_motor.brake()
                 return False
             if abs(current_load)>40 and check:
-                isTrapped=True
+                is_trapped=True
                 log.append("Trapped | Halted due to load")
                 left_arm_motor.brake()
                 return True
@@ -310,27 +310,22 @@ def blue_run():
     left_arm_motor.run_target(300, leaf_relative_positions[0])
     trapped = smart_snatch(1, True)
     if trapped:
-        chassis.straight(-150, wait=False)
+        chassis.straight(-225, wait=False)
         left_arm_motor.run_target(-300, leaf_relative_positions[1])
-        drive_time(300, 1000)
+        drive_time(500, 1300)
         smart_snatch(-1, False)
-        # chassis.straight(-150, wait=False)
-        # left_arm_motor.run_target(-300, leaf_relative_positions[1])
-        # drive_time(300, 1000)
-        # smart_snatch(-1)
     else:
-        chassis.straight(-150)
+        chassis.straight(-200)
         left_arm_motor.run_target(-300, leaf_relative_positions[1])
-        drive_time(300, 1000)
+        drive_time(500, 1300)
         trapped = smart_snatch(1, True)
         if trapped:
-            chassis.straight(-150, wait=False)
+            chassis.straight(-225, wait=False)
             left_arm_motor.run_target(300, leaf_relative_positions[2])
-            drive_time(300, 1000)
+            drive_time(500, 1300)
             smart_snatch(-1, False)
     drive_time(-1000, 2000)
     print(log)
-    chassis.straight(-1200)
 
 def run():
     menu = hub_menu("#", "1", "2", "3", "4", "5", "6")
