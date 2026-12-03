@@ -158,129 +158,6 @@ def drive_to_blue(speed):
         ):
             onBlue = True
 
-
-# chassis.distance_control()
-def yellow_run():  # Run 3
-    chassis.settings(250)
-    chassis.straight(600)
-    chassis.turn(-9)
-    chassis.straight(-800)
-    # drive_time(200, 2750)
-    # drive_time(200, 4250)
-    chassis.straight(200)
-    print(hub.buttons.pressed())
-    while hub.buttons.pressed() != [Button.BLUETOOTH]:
-        wait(1)
-    print("Continue")
-    chassis.arc(600, 1500)
-    # chassis.settings(200)
-    # chassis.drive(0, -45)
-    # wait(1250)
-    # drive_time(100, 500)
-    # drive_time(-200, 250)
-    # chassis.turn(-90, absolute=True)
-    # # chassis.drive(0, -20)
-    # wait(1000)
-    # chassis.settings(350)
-    # drive_time(-425, 3000)
-    # chassis.straight(450)
-
-def black_run():
-    chassis.use_gyro(True)
-    hub.imu.reset_heading(0)
-    chassis.settings(straight_acceleration=200)
-    chassis.straight(-580)
-    left_arm_motor.run_time(6000, 1500)
-    chassis.arc(-110, -80)
-    drive_time(-450, 1200)
-    left_arm_motor.run_time(-1250, 1500)
-    chassis.straight(215)
-    chassis.turn(-40, absolute=True)
-    chassis.straight(55)
-    print(hub.imu.heading())
-    chassis.turn(-160, absolute=True)
-    print(hub.imu.heading())
-    drive_time(200, 2000)
-    left_arm_motor.run_time(2000, 1700, wait=False)
-    right_arm_motor.run_time(-850, 10000)
-    left_arm_motor.run_time(-2100, 1000, wait=False)
-    chassis.straight(-100)
-    chassis.arc(700, -90)
-
-def green_run():
-    chassis.arc(450, 80)
-    chassis.straight(80)
-    chassis.turn(0, absolute=True)
-    chassis.settings(150)
-    chassis.straight(300)
-    right_arm_motor.run_time(300, 2000)
-    chassis.straight(-200)
-    chassis.arc(300, -25)
-
-
-def red_run():
-    menu = hub_menu("S", ">", "X")
-    while hub!="X":
-        if menu=="S":
-            hub.imu.reset_heading(0)
-            chassis.settings(straight_acceleration=300)
-            chassis.straight(600)
-            drive_time(-1000, 1800)
-            chassis.straight(40)
-        elif menu==">":
-            chassis.straight(500)
-            right_arm_motor.run_time(-550, 1500)
-            right_arm_motor.run_time(-500, 100, wait=False)
-            chassis.straight(-150)
-            chassis.straight(30)
-            chassis.turn(45, absolute=True)
-            chassis.straight(150)
-            drive_to_black(300)
-            chassis.straight(100)
-            left_arm_motor.run_angle(300, -200)
-            left_arm_motor.run_angle(140, 200, wait=False)
-            chassis.straight(300)
-            left_arm_motor.run_angle(300, -450)
-            left_arm_motor.run_angle(140, 200)
-            chassis.arc(650, 80)
-            exit()
-    menu = hub_menu("S", ">", "X")
-
-
-def alt_yellow_run():
-    drive_time(200, 500)
-    chassis.straight(-20)
-    chassis.turn(45)
-    chassis.turn(-45)
-    chassis.settings(straight_speed=320, turn_rate=10)
-    drive_to_blue(500)
-    chassis.straight(250)
-    drive_to_blue(100)
-    # drive_to_blue(300)
-    chassis.stop()
-    left_arm_motor.run_time(-1000, 2000, wait=False)
-    turn_time(1000, -35)
-    # chassis.straight(900, then=Stop.COAST)
-    # chassis.straight(-30)
-    # # chassis.turn(35, wait=False)
-    # # chassis.arc(-50, 45, wait=False)
-    # left_arm_motor.run_time(-1000, 4500)
-    # chassis.turn(-30)
-    # chassis.straight(50)
-    # chassis.settings(300, 300, 500, 300)
-    # chassis.turn(-45)
-    # chassis.straight(85)
-    # chassis.turn(15)
-    # drive_time(-300, 4000)
-    # # chassis.arc(50, -45, wait=False)
-    # # drive_time(200, 500)
-    # # chassis.settings(300, 300, 300)
-    # # chassis.turn(-50)
-    # # chassis.straight(50)
-    # # chassis.turn(50)
-    # # drive_time(-300, 4000)
-
-
 def blue_run():
     leaf_relative_positions = [-10, -53, -75]
     log = []
@@ -328,6 +205,69 @@ def blue_run():
             print(log)
     drive_time(-1000, 2000)
 
+def green_run():
+    chassis.arc(450, 80)
+    chassis.straight(80)
+    chassis.turn(0, absolute=True)
+    chassis.settings(150)
+    chassis.straight(300)
+    right_arm_motor.run_time(300, 2000)
+    chassis.straight(-200)
+    chassis.arc(300, -25)
+
+def red_run():
+    menu = hub_menu("S", ">", "X")
+    while hub!="X":
+        if menu=="S":
+            hub.imu.reset_heading(0)
+            chassis.settings(straight_acceleration=300)
+            chassis.straight(600)
+            drive_time(-1000, 1800)
+            chassis.straight(40)
+        elif menu==">":
+            chassis.straight(500)
+            right_arm_motor.run_time(-550, 1500)
+            right_arm_motor.run_time(-500, 100, wait=False)
+            chassis.straight(-150)
+            chassis.straight(30)
+            chassis.turn(45, absolute=True)
+            chassis.straight(150)
+            drive_to_black(300)
+            chassis.straight(100)
+            left_arm_motor.run_angle(300, -200)
+            left_arm_motor.run_angle(140, 200, wait=False)
+            chassis.straight(300)
+            left_arm_motor.run_angle(300, -450)
+            left_arm_motor.run_angle(140, 200)
+            chassis.arc(650, 80)
+            exit()
+    menu = hub_menu("S", ">", "X")
+
+def black_run():
+    chassis.use_gyro(True)
+    hub.imu.reset_heading(0)
+    chassis.settings(straight_acceleration=200)
+    chassis.straight(-580)
+    left_arm_motor.run_time(6000, 1500)
+    chassis.arc(-110, -80)
+    drive_time(-450, 1200)
+    left_arm_motor.run_time(-1250, 1500)
+    chassis.straight(215)
+    chassis.turn(-40, absolute=True)
+    chassis.straight(55)
+    print(hub.imu.heading())
+    chassis.turn(-160, absolute=True)
+    print(hub.imu.heading())
+    drive_time(200, 2000)
+    left_arm_motor.run_time(2000, 1700, wait=False)
+    right_arm_motor.run_time(-850, 10000)
+    left_arm_motor.run_time(-2100, 1000, wait=False)
+    chassis.straight(-100)
+    chassis.arc(700, -90)
+
+def white_run():
+    pass
+
 def run():
     menu = hub_menu("#", "1", "2", "3", "4", "5", "6")
     if menu == "#":
@@ -338,8 +278,8 @@ def run():
         hub.light.on(color)
         if color == Color.BLUE:
             blue_run()
-        # elif color==color.GREEN:
-        #     green_run()
+        elif color==color.GREEN:
+             green_run()
         elif color == Color.YELLOW:
             yellow_run()
         elif color == Color.RED:
@@ -351,12 +291,14 @@ def run():
         #     white_run()
     elif menu == "1":
         blue_run()
+    elif menu == "2":
+        green_run()
     elif menu == "3":
-        alt_yellow_run()
+        red_run()
     elif menu == "4":
         black_run()
-    elif menu == "5":
-        red_run()
+    # elif menu == "5":
+    #     white_run()
 
 
 run()
