@@ -141,7 +141,7 @@ def drive_to_color(speed, color):
 
 def drive_to_black(speed):
     chassis.drive(speed, 0)
-    while map_color_sensor.reflection() > 12:
+    while map_color_sensor.reflection() > 14:
         print(map_color_sensor.hsv(True))
     chassis.stop()
 
@@ -159,7 +159,7 @@ def drive_to_blue(speed):
             onBlue = True
 
 def blue_run():
-    leaf_relative_positions = [-10, -53, -75]
+    leaf_relative_positions = [-10, -60, -72]
     log = []
     def smart_snatch(direction, check):
         isTrapped=False
@@ -174,9 +174,9 @@ def blue_run():
                 log.append("Empty | Halted due to time")
                 left_arm_motor.brake()
                 return False
-            if abs(current_load)>38 and check:
+            if abs(current_load)>=27 and check:
                 isTrapped=True
-                log.append("Trapped | Halted due to load")
+                log.append("Trapped | Halted due to load "+ str(current_load))
                 left_arm_motor.brake()
                 return True
 
@@ -184,6 +184,7 @@ def blue_run():
     left_arm_motor.run_target(300, leaf_relative_positions[0])
     trapped = smart_snatch(1, True)
     if trapped:
+        left_arm_motor.run_target(-300, leaf_relative_positions[0]+5)
         chassis.straight(-150, wait=False)
         left_arm_motor.run_target(-300, leaf_relative_positions[1])
         drive_time(300, 1000)
@@ -194,7 +195,7 @@ def blue_run():
         # smart_snatch(-1)
     else:
         chassis.straight(-150)
-        left_arm_motor.run_target(-300, leaf_relative_positions[1])
+        left_arm_motor.run_target(-300, leaf_relative_positions[2])
         drive_time(300, 1000)
         trapped = smart_snatch(1, True)
         if trapped:
@@ -202,7 +203,7 @@ def blue_run():
             left_arm_motor.run_target(300, leaf_relative_positions[2])
             drive_time(300, 1000)
             smart_snatch(-1, False)
-            print(log)
+    print(log)
     drive_time(-1000, 2000)
 
 def green_run():
@@ -278,7 +279,7 @@ def run():
         hub.light.on(color)
         if color == Color.BLUE:
             blue_run()
-        elif color==color.GREEN:
+        elif color==Color.GREEN:
              green_run()
         elif color == Color.YELLOW:
             yellow_run()
