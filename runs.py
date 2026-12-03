@@ -282,7 +282,7 @@ def alt_yellow_run():
 
 
 def blue_run():
-    leaf_relative_positions = [-10, -54, -60]
+    leaf_relative_positions = [-10, -53, -75]
     log = []
     def smart_snatch(direction, check):
         isTrapped=False
@@ -325,8 +325,8 @@ def blue_run():
             left_arm_motor.run_target(300, leaf_relative_positions[2])
             drive_time(300, 1000)
             smart_snatch(-1, False)
+            print(log)
     drive_time(-1000, 2000)
-    print(log)
 
 def run():
     menu = hub_menu("#", "1", "2", "3", "4", "5", "6")
