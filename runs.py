@@ -207,14 +207,15 @@ def blue_run():
     drive_time(-1000, 2000)
 
 def green_run():
-    chassis.arc(450, 80)
-    chassis.straight(80)
-    chassis.turn(0, absolute=True)
-    chassis.settings(150)
-    chassis.straight(300)
-    right_arm_motor.run_time(300, 2000)
-    chassis.straight(-200)
-    chassis.arc(300, -25)
+    chassis.arc(600, 90)
+    chassis.straight(-40)
+    chassis.turn(0 ,absolute=True)
+    chassis.settings(straight_acceleration=100)
+    right_arm_motor.run_time(1500, 750)
+    chassis.straight(-150)
+    right_arm_motor.run_time(-1500, 450)
+    drive_time(200, 800)
+    chassis.straight(-80)
 
 def red_run():
     menu = hub_menu("S", ">", "X")
