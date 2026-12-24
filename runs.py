@@ -228,16 +228,15 @@ def green_run():
     chassis.turn(40, absolute=True)
     chassis.settings(100, 200)
     drive_time(-100, 3000)
-    chassis.turn(0, absolute=True)
     chassis.turn(20, absolute=True)
-    chassis.settings(500)
+    chassis.settings(700)
     chassis.straight(-1000)
 
 def red_run():
     menu = hub_menu("S", ">", "X")
     while hub!="X":
         if menu=="S":
-            drive_time(-200, 2000)
+            drive_time(-200, 1800)
             chassis.straight(100)
             chassis.arc(-275, 90)
             chassis.settings(straight_acceleration=300)
@@ -249,8 +248,8 @@ def red_run():
             hub.imu.reset_heading(0)
             right_arm_motor.reset_angle(0)
             drive_time(175, 2300)
-            drive_time(125, 500)
-            right_arm_motor.run_target(300, -277)
+            drive_time(125, 450)
+            right_arm_motor.run_target(300, -285)
             left_wheel_motor.dc(100); right_wheel_motor.dc(100)
             chassis.straight(-100)
             right_arm_motor.run_target(550, -140)
