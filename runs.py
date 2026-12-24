@@ -186,7 +186,7 @@ def blue_run():
     right_arm_motor.run_time(1250, 1500)
     right_arm_motor.run_time(-1750, 2000)
     chassis.straight(-300, then=Stop.BRAKE)
-    left_arm_motor.run_target(-300, leaf_relative_positions[0], wait=False)
+    left_arm_motor.run_target(300, leaf_relative_positions[0], wait=False)
     chassis.straight(500)
     trapped = smart_snatch(1, True)
     if trapped:
@@ -236,11 +236,13 @@ def red_run():
     menu = hub_menu("S", ">", "X")
     while hub!="X":
         if menu=="S":
-            drive_time(-200, 1800)
+            drive_time(-200, 2550)
+            chassis.settings(400)
             chassis.straight(100)
-            chassis.arc(-275, 90)
+            chassis.settings(250)
+            chassis.arc(-350, 90)
             chassis.settings(straight_acceleration=300)
-            chassis.straight(825)
+            chassis.straight(500)
             left_arm_motor.run_time(2000, 1500, wait=False)
             chassis.straight(-1000)
         elif menu==">":
@@ -248,7 +250,9 @@ def red_run():
             hub.imu.reset_heading(0)
             right_arm_motor.reset_angle(0)
             drive_time(175, 2300)
-            drive_time(125, 450)
+            drive_time(125, 400)
+            #gabula
+            #gva p sadh                                 
             right_arm_motor.run_target(300, -285)
             left_wheel_motor.dc(100); right_wheel_motor.dc(100)
             chassis.straight(-100)
