@@ -309,6 +309,16 @@ def black_run():
 def white_run():
     pass
 
+def yellow_run():
+    drive_time(300, 1500)
+    right_arm_motor.run_time(200, 2000)
+        # chassis.settings(1000)
+        # chassis.straight(-150)
+        # chassis.straight(200)
+        # chassis.straight(-200)
+        # chassis.straight(250)
+    chassis.straight(-1000)
+    
 def run():
     menu = hub_menu("#", "1", "2", "3", "4", "5", "6")
     if menu == "#":
