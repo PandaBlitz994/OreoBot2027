@@ -159,57 +159,57 @@ def drive_to_blue(speed):
             onBlue = True
 
 def blue_run():
-    leaf_relative_positions = [-10, -60, -72]
-    log = []
-    left_arm_motor.reset_angle(-175)
-    def smart_snatch(direction, check):
-        isTrapped=False
-        left_arm_motor.run(150*direction)
-        time = StopWatch()
-        time.reset(); time.resume()
-        while not isTrapped:
-            current_load=left_arm_motor.load()
-            print(current_load)
-            if time.time() > 600:
-                isTrapped=True
-                log.append("Empty | Halted due to time")
-                left_arm_motor.brake()
-                return False
-            if abs(current_load)>=27 and check:
-                isTrapped=True
-                log.append("Trapped | Halted due to load "+ str(current_load))
-                left_arm_motor.brake()
-                return True
+    # leaf_relative_positions = [-10, -60, -72]
+    # log = []
+    # left_arm_motor.reset_angle(-175)
+    # def smart_snatch(direction, check):
+    #     isTrapped=False
+    #     left_arm_motor.run(150*direction)
+    #     time = StopWatch()
+    #     time.reset(); time.resume()
+    #     while not isTrapped:
+    #         current_load=left_arm_motor.load()
+    #         print(current_load)
+    #         if time.time() > 600:
+    #             isTrapped=True
+    #             log.append("Empty | Halted due to time")
+    #             left_arm_motor.brake()
+    #             return False
+    #         if abs(current_load)>=27 and check:
+    #             isTrapped=True
+    #             log.append("Trapped | Halted due to load "+ str(current_load))
+    #             left_arm_motor.brake()
+    #             return True
     
     chassis.settings(straight_acceleration=175)
     drive_time(350, 3750)
     right_arm_motor.run_time(1250, 1500)
     right_arm_motor.run_time(-1750, 2000)
-    chassis.straight(-300, then=Stop.BRAKE)
-    left_arm_motor.run_target(300, leaf_relative_positions[0], wait=False)
-    chassis.straight(500)
-    trapped = smart_snatch(1, True)
-    if trapped:
-        left_arm_motor.run_target(-300, leaf_relative_positions[0])
-        chassis.straight(-150, wait=False)
-        left_arm_motor.run_target(-300, leaf_relative_positions[1])
-        drive_time(300, 1000)
-        smart_snatch(-1, False)
-        # chassis.straight(-150, wait=False)
-        # left_arm_motor.run_target(-300, leaf_relative_positions[1])
-        # drive_time(300, 1000)
-        # smart_snatch(-1)
-    else:
-        chassis.straight(-150)
-        left_arm_motor.run_target(-300, leaf_relative_positions[2])
-        drive_time(300, 1000)
-        trapped = smart_snatch(1, True)
-        if trapped:
-            chassis.straight(-150, wait=False)
-            left_arm_motor.run_target(300, leaf_relative_positions[2])
-            drive_time(300, 1000)
-            smart_snatch(-1, False)
-    print(log)
+    # chassis.straight(-300, then=Stop.BRAKE)
+    # left_arm_motor.run_target(300, leaf_relative_positions[0], wait=False)
+    # chassis.straight(500)
+    # trapped = smart_snatch(1, True)
+    # if trapped:
+    #     left_arm_motor.run_target(-300, leaf_relative_positions[0])
+    #     chassis.straight(-150, wait=False)
+    #     left_arm_motor.run_target(-300, leaf_relative_positions[1])
+    #     drive_time(300, 1000)
+    #     smart_snatch(-1, False)
+    #     # chassis.straight(-150, wait=False)
+    #     # left_arm_motor.run_target(-300, leaf_relative_positions[1])
+    #     # drive_time(300, 1000)
+    #     # smart_snatch(-1)
+    # else:
+    #     chassis.straight(-150)
+    #     left_arm_motor.run_target(-300, leaf_relative_positions[2])
+    #     drive_time(300, 1000)
+    #     trapped = smart_snatch(1, True)
+    #     if trapped:
+    #         chassis.straight(-150, wait=False)
+    #         left_arm_motor.run_target(300, leaf_relative_positions[2])
+    #         drive_time(300, 1000)
+    #         smart_snatch(-1, False)
+    # print(log)
     chassis.drive(-1500, turn_rate=0)
     wait(10000)
 
